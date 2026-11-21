@@ -29,10 +29,9 @@
     }
     
       #video {
-        transform: scaleX(-1) !important;
-        -webkit-transform: scaleX(-1) !important;
-      }
-          
+        transform: none !important;
+        -webkit-transform: none !important;
+      } 
     #vistaPrevia {
       transform: none;
     }
@@ -108,9 +107,8 @@
         });
 
           video.srcObject = camara;
-          
-          video.style.setProperty("transform", "scaleX(-1)", "important");
-          video.style.setProperty("-webkit-transform", "scaleX(-1)", "important");
+          video.style.setProperty("transform", "none", "important");
+          video.style.setProperty("-webkit-transform", "none", "important");
 
         await new Promise(function(resolve) {
           if (video.readyState >= 1) {
