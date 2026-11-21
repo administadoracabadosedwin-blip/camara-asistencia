@@ -29,9 +29,10 @@
     }
     
       #video {
-        transform: none !important;
-        -webkit-transform: none !important;
-      } 
+        transform: none;
+        -webkit-transform: none;
+      }
+    
     #vistaPrevia {
       transform: none;
     }
@@ -107,8 +108,8 @@
         });
 
           video.srcObject = camara;
-          video.style.setProperty("transform", "none", "important");
-          video.style.setProperty("-webkit-transform", "none", "important");
+          video.style.transform = modoCamara === "user" ? "scaleX(-1)" : "none";
+          video.style.webkitTransform = modoCamara === "user" ? "scaleX(-1)" : "none";
 
         await new Promise(function(resolve) {
           if (video.readyState >= 1) {
