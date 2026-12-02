@@ -200,42 +200,65 @@
         "Puedes tomar otra fotografía.";
     }
 
+
     function confirmarFoto() {
       if (!foto) {
         document.getElementById("mensaje").textContent =
           "Primero debes tomar una fotografía.";
         return;
       }
-
+    
       if (!window.opener || window.opener.closed) {
         document.getElementById("mensaje").textContent =
           "No se pudo conectar con la aplicación de asistencia. " +
           "Regresa a la aplicación e inténtalo nuevamente.";
         return;
       }
-
+    
       document.getElementById("confirmar").disabled = true;
-
+    
+      const confirmarRecepcion = function(event) {
+        if (event.source !== window.opener) {
+          return;
+        }
+    
+        if (!event.data || event.data.tipo !== "FOTO_RECIBIDA") {
+          return;
+        }
+    
+        window.removeEventListener("message", confirmarRecepcion);
+    
+        detenerCamara();
+    
+        document.getElementById("mensaje").textContent =
+          "Fotografía recibida correctamente.";
+    
+        setTimeout(function() {
+          window.close();
+        }, 500);
+      };
+    
       try {
+        window.addEventListener("message", confirmarRecepcion);
+    
         window.opener.postMessage({
           tipo: "FOTO_ASISTENCIA",
           foto: foto
         }, "*");
-        
-
-        detenerCamara();
-
-        setTimeout(function() {
-          window.close();
-        }, 500);
-
+    
+        document.getElementById("mensaje").textContent =
+          "Enviando fotografía a la aplicación...";
+    
       } catch (error) {
+        window.removeEventListener("message", confirmarRecepcion);
+    
         document.getElementById("confirmar").disabled = false;
-
+    
         document.getElementById("mensaje").textContent =
           "No se pudo enviar la fotografía. Intenta nuevamente.";
       }
     }
+
 
     function detenerCamara() {
       if (camara) {
